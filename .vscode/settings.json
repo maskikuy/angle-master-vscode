@@ -1,0 +1,8 @@
+{
+  "liveServer.settings.port": 5500,
+  "liveServer.settings.CustomBrowser": "chrome",
+  "editor.wordWrap": "on",
+  "editor.tabSize": 2,
+  "files.autoSave": "afterDelay",
+  "files.encoding": "utf8"
+}
