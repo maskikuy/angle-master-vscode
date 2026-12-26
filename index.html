@@ -1426,6 +1426,125 @@
       }
     }
 
+    /* Bar Ringkasan Karakter di Layar Briefing */
+    .char-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--player-accent);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+    }
+
+    .char-summary-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .char-mini-avatar {
+      width: 68px;
+      height: 54px;
+      background: #0b0d10;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .char-mini-avatar svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .char-summary-info strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    .char-summary-info span {
+      font-family: monospace;
+      font-size: 0.74rem;
+      color: var(--player-accent);
+      letter-spacing: 0.04em;
+    }
+
+    /* Tabel Data Uji Coba */
+    .log-stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .log-stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .log-stat-card .stat-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent-yellow);
+    }
+
+    .log-stat-card .stat-lbl {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      background: var(--bg-card);
+      margin-bottom: 14px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      text-align: left;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    .data-table th {
+      background: var(--bg-elevated);
+      color: var(--accent-yellow);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .data-table tr:last-child td { border-bottom: none; }
+
+    .mini-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .mini-pill.paham { background: var(--status-green-bg); color: #4ade80; }
+    .mini-pill.mulai { background: var(--status-orange-bg); color: #fb923c; }
+    .mini-pill.belum { background: var(--status-red-bg); color: #f87171; }
+
     @media (max-width: 820px) {
       .player-studio-box,
       .quiz-layout,
@@ -1467,7 +1586,7 @@
   <div class="app-shell">
     <!-- TOPBAR -->
     <header class="topbar">
-      <div class="brand">
+      <div class="brand" onclick="handleBrandSecretClick()" style="cursor:default;" title="ANGLE MASTER">
         <span class="rec-dot"></span>
         <div>
           <div class="brand-title">ANGLE MASTER</div>
@@ -1477,18 +1596,17 @@
       <div class="topbar-actions">
         <button class="btn-ghost active-toggle" id="btn-sfx-toggle" onclick="toggleSFX()">SFX: ON</button>
         <button class="btn-ghost" onclick="openReferenceModal()">Kartu Materi</button>
-        <button class="btn-ghost" onclick="openPhotoManager()">Ganti Foto Asli</button>
       </div>
     </header>
 
     <!-- =====================================================
-         LAYAR 1: PEMBUKA, PLAYER FOTOGRAFER & KARTU MATERI
+         LAYAR 0: PEMILIHAN KARAKTER PLAYER FOTOGRAFER
          ===================================================== -->
-    <section id="screen-intro" class="panel">
-      <span class="section-tag">Briefing Fotografer &bull; Tahap 1</span>
-      <h1>Kuasai Sudut Pengambilan Gambar</h1>
+    <section id="screen-character" class="panel">
+      <span class="section-tag">Pemilihan Karakter &bull; Studio Fotografer</span>
+      <h1>Pilih Fotografer Andalanmu</h1>
       <p class="intro-lead">
-        Atur karakter <strong>Player Fotografer</strong> kamu, lalu pelajari keempat kartu materi <em>angle</em> sebelum mulai membidik 12 skenario pemotretan.
+        Atur nama panggilan, kelas avatar, dan warna jaket kamera favoritmu sebelum masuk ke ruang briefing materi.
       </p>
 
       <!-- STUDIO KUSTOMISASI PLAYER FOTOGRAFER -->
@@ -1551,6 +1669,36 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+        <button class="btn-primary" onclick="confirmCharacter()">Konfirmasi Karakter &amp; Lanjut Briefing &rarr;</button>
+      </div>
+
+      <div class="footer-credit">
+        UCP 2 Serious Game &bull; Kelompok BIRI-BIRI &bull; Rizky Gusti Afiq Maulana (20230140060)
+      </div>
+    </section>
+
+    <!-- =====================================================
+         LAYAR 1: BRIEFING MATERI EMPAT ANGLE
+         ===================================================== -->
+    <section id="screen-intro" class="panel hidden">
+      <span class="section-tag">Briefing Fotografer &bull; Tahap 1</span>
+      <h1>Kuasai Sudut Pengambilan Gambar</h1>
+      <p class="intro-lead">
+        Pelajari keempat kartu materi <em>angle</em> berikut sebelum mulai membidik 12 skenario pemotretan.
+      </p>
+
+      <div class="char-summary-bar">
+        <div class="char-summary-left">
+          <div class="char-mini-avatar" id="briefing-avatar-mini"></div>
+          <div class="char-summary-info">
+            <strong id="briefing-player-name">Fotografer</strong>
+            <span id="briefing-player-style">STREET PRO</span>
+          </div>
+        </div>
+        <button class="btn-ghost" onclick="goToCharacterSelect()">&larr; Ganti Karakter</button>
       </div>
 
       <div class="cards-grid" id="intro-cards-container"></div>
@@ -1728,6 +1876,55 @@
       <div id="photo-manager-list"></div>
       <div style="margin-top:12px;display:flex;justify-content:flex-end;">
         <button class="btn-ghost" onclick="clearCustomPhotos()">Reset ke Default / Folder foto/</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PIN ADMIN (AKSES RAHASIA DEVELOPER) -->
+  <div class="modal-backdrop" id="modal-admin-pin" onclick="closeModalOnBg(event, 'modal-admin-pin')">
+    <div class="modal-box" style="max-width:400px;">
+      <div class="modal-head">
+        <h3 style="color:var(--accent-yellow);">Panel Developer &bull; Verifikasi PIN</h3>
+        <button class="btn-ghost" onclick="closeModal('modal-admin-pin')">Tutup &times;</button>
+      </div>
+      <p style="font-size:0.84rem;color:#d1d5db;margin-bottom:12px;">
+        Khusus developer: masukkan PIN untuk mengakses <strong>Data Uji Coba</strong> dan <strong>Pengaturan Foto Asli</strong>.
+      </p>
+      <div class="form-group">
+        <input
+          type="password"
+          id="admin-pin-input"
+          class="text-input"
+          placeholder="Masukkan PIN..."
+          onkeydown="if(event.key==='Enter'){ verifyAdminPin(); }"
+        />
+        <div id="admin-pin-error" style="color:#f87171;font-size:0.78rem;margin-top:6px;display:none;">
+          PIN salah. Coba lagi.
+        </div>
+      </div>
+      <button class="btn-primary" style="width:100%;" onclick="verifyAdminPin()">Buka Data Uji Coba</button>
+    </div>
+  </div>
+
+  <!-- MODAL DATA HASIL UJI COBA -->
+  <div class="modal-backdrop" id="modal-testlog" onclick="closeModalOnBg(event, 'modal-testlog')">
+    <div class="modal-box" style="max-width:940px;">
+      <div class="modal-head">
+        <h3 style="color:var(--accent-yellow);">Data Hasil Uji Coba (Playtest Log)</h3>
+        <button class="btn-ghost" onclick="closeModal('modal-testlog')">Tutup &times;</button>
+      </div>
+      <p style="font-size:0.84rem;color:#d1d5db;margin-bottom:14px;">
+        Setiap sesi permainan yang diselesaikan otomatis tercatat di browser (<code>localStorage</code>) beserta rincian per-soal (jawaban, tingkat keyakinan, dan status pemahaman). Kamu dapat mengekspor data ini ke <strong>CSV (Excel)</strong> atau <strong>JSON</strong> untuk laporan uji coba.
+      </p>
+      <div class="log-stats-row" id="testlog-stats"></div>
+      <div class="data-table-wrap" id="testlog-table-wrap"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-primary" onclick="exportTestLogsCSV()">Unduh Data CSV (Excel)</button>
+          <button class="btn-ghost" onclick="exportTestLogsJSON()">Unduh Data JSON</button>
+          <button class="btn-ghost" onclick="closeModal('modal-testlog'); openPhotoManager();">Kelola Foto Asli</button>
+        </div>
+        <button class="btn-ghost" style="color:#f87171;border-color:rgba(239,68,68,0.4);" onclick="clearTestLogs()">Hapus Semua Riwayat</button>
       </div>
     </div>
   </div>
@@ -2115,6 +2312,26 @@
       document.getElementById("intro-avatar-stage").innerHTML = buildPhotographerSVG(introDemoPose, "idle");
       document.getElementById("intro-pose-label").textContent =
         introDemoPose === "standby" ? "POSE: SIAGA" : `POSE: ${introDemoPose.toUpperCase()}`;
+
+      const briefMini = document.getElementById("briefing-avatar-mini");
+      if (briefMini) briefMini.innerHTML = buildPhotographerSVG("standby", "idle");
+      const briefName = document.getElementById("briefing-player-name");
+      if (briefName) briefName.textContent = displayName;
+      const briefStyle = document.getElementById("briefing-player-style");
+      if (briefStyle) briefStyle.textContent = getAvatarLabel(playerProfile.avatar);
+    }
+
+    function confirmCharacter() {
+      playShutter();
+      triggerShutterFlash();
+      syncPlayerUI();
+      showScreen("screen-intro");
+    }
+
+    function goToCharacterSelect() {
+      playClick();
+      syncPlayerUI();
+      showScreen("screen-character");
     }
 
     function updatePlayerName(val) {
@@ -2124,6 +2341,8 @@
       document.getElementById("intro-player-badge").textContent = displayName;
       document.getElementById("quiz-player-badge").textContent = displayName;
       document.getElementById("summary-player-badge").textContent = displayName;
+      const briefName = document.getElementById("briefing-player-name");
+      if (briefName) briefName.textContent = displayName;
     }
 
     function selectAvatar(type) {
@@ -2398,6 +2617,9 @@
     // Status tiap soal: 'pending' | 'solid' | 'unsure' | 'wrong'
     let questionStatus = {};
     let nextRoundQueue = [];
+    let sessionStartTime = null;
+    let sessionAttempts = [];
+    let sessionSaved = false;
 
     function shuffleArray(arr) {
       const copy = [...arr];
@@ -2707,7 +2929,7 @@
     }
 
     function showScreen(screenId) {
-      ["screen-intro", "screen-quiz", "screen-summary"].forEach(id => {
+      ["screen-character", "screen-intro", "screen-quiz", "screen-summary"].forEach(id => {
         document.getElementById(id).classList.add("hidden");
       });
       document.getElementById(screenId).classList.remove("hidden");
@@ -2722,6 +2944,9 @@
       queue = [...QUESTION_BANK];
       nextRoundQueue = [];
       currentIndex = 0;
+      sessionStartTime = Date.now();
+      sessionAttempts = [];
+      sessionSaved = false;
       showScreen("screen-quiz");
       renderCurrentQuestion();
     }
@@ -2898,6 +3123,17 @@
       }
 
       renderFilmStrip();
+      sessionAttempts.push({
+        questionId: currentQuestion.id,
+        angle: currentQuestion.angle,
+        type: currentQuestion.type,
+        round: roundNumber,
+        chosenOption: chosenOpt.text,
+        correct: Boolean(chosenOpt.correct),
+        confidence: confidenceLevel,
+        status: questionStatus[currentQuestion.id],
+        timestamp: new Date().toISOString()
+      });
       const isLastInQueue = currentIndex === queue.length - 1;
       document.getElementById("btn-next").innerHTML = isLastInQueue
         ? `Lanjutkan Sesi &rarr; <span class="kbd-hint">Enter</span>`
@@ -2931,6 +3167,7 @@
       const angles = ["Low Angle", "High Angle", "Eye Level", "Dutch Angle"];
       let pahamCount = 0;
       let totalSolid = 0;
+      const angleResults = {};
 
       const html = angles.map(angleName => {
         const angleQs = QUESTION_BANK.filter(q => q.angle === angleName);
@@ -2947,6 +3184,8 @@
           statusText = "Mulai Paham";
           pillClass = "mulai";
         }
+
+        angleResults[angleName] = { solidCount, statusText };
 
         const dotsHtml = angleQs.map(q => {
           const st = questionStatus[q.id] || "wrong";
@@ -2992,6 +3231,11 @@
       document.getElementById("summary-subtitle").textContent = pahamCount === 4
         ? "Selamat! Keempat angle telah mencapai status PAHAM (seluruh soal terjawab benar dan yakin)."
         : "Sesi selesai. Berikut peta penguasaanmu pada tiap angle (tidak ada skor angka, kelulusan ditentukan status Paham).";
+
+      if (!sessionSaved) {
+        sessionSaved = true;
+        saveSessionLog(angleResults, totalSolid, pahamCount, rankTitle);
+      }
     }
 
     function resetGame() {
@@ -3110,6 +3354,223 @@
       openPhotoManager();
     }
 
+    // Akses rahasia admin untuk Data Uji Coba (ubah ADMIN_PIN di sini jika perlu)
+    const ADMIN_PIN = "2026";
+    let brandClickCount = 0;
+    let brandClickTimer = null;
+
+    function handleBrandSecretClick() {
+      brandClickCount++;
+      clearTimeout(brandClickTimer);
+      brandClickTimer = setTimeout(() => { brandClickCount = 0; }, 1200);
+      if (brandClickCount >= 3) {
+        brandClickCount = 0;
+        openAdminPinModal();
+      }
+    }
+
+    function openAdminPinModal() {
+      const inp = document.getElementById("admin-pin-input");
+      const err = document.getElementById("admin-pin-error");
+      inp.value = "";
+      err.style.display = "none";
+      document.getElementById("modal-admin-pin").classList.add("open");
+      setTimeout(() => inp.focus(), 60);
+    }
+
+    function verifyAdminPin() {
+      const inp = document.getElementById("admin-pin-input");
+      const err = document.getElementById("admin-pin-error");
+      if (inp.value === ADMIN_PIN) {
+        document.getElementById("modal-admin-pin").classList.remove("open");
+        openTestLogModal();
+      } else {
+        playError();
+        err.style.display = "block";
+        inp.select();
+      }
+    }
+
+    function getTestLogs() {
+      try {
+        return JSON.parse(localStorage.getItem("angle_master_test_logs") || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveSessionLog(angleResults, totalSolid, pahamCount, rankTitle) {
+      const durationSec = sessionStartTime
+        ? Math.max(1, Math.round((Date.now() - sessionStartTime) / 1000))
+        : 0;
+      const entry = {
+        id: "SES-" + Date.now(),
+        playerName: playerProfile.name.trim() || "Fotografer",
+        avatar: getAvatarLabel(playerProfile.avatar),
+        finishedAt: new Date().toISOString(),
+        durationSec,
+        roundsUsed: roundNumber,
+        totalAttempts: sessionAttempts.length,
+        totalSolid,
+        pahamAngles: pahamCount,
+        rankTitle,
+        angleResults,
+        attempts: sessionAttempts
+      };
+      const logs = getTestLogs();
+      logs.unshift(entry);
+      try {
+        localStorage.setItem("angle_master_test_logs", JSON.stringify(logs));
+      } catch (e) {}
+    }
+
+    function formatDuration(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return m > 0 ? `${m}m ${s}d` : `${s}d`;
+    }
+
+    function pillForStatus(statusText) {
+      const cls = statusText === "Paham" ? "paham" : statusText === "Mulai Paham" ? "mulai" : "belum";
+      return `<span class="mini-pill ${cls}">${statusText}</span>`;
+    }
+
+    function openTestLogModal() {
+      playClick();
+      const logs = getTestLogs();
+      const statsEl = document.getElementById("testlog-stats");
+      const wrapEl = document.getElementById("testlog-table-wrap");
+
+      const totalSessions = logs.length;
+      const avgSec = totalSessions
+        ? Math.round(logs.reduce((acc, l) => acc + (l.durationSec || 0), 0) / totalSessions)
+        : 0;
+      const fullPass = logs.filter(l => l.pahamAngles === 4).length;
+
+      statsEl.innerHTML = `
+        <div class="log-stat-card">
+          <div class="stat-num">${totalSessions}</div>
+          <div class="stat-lbl">Total Sesi Uji Coba</div>
+        </div>
+        <div class="log-stat-card">
+          <div class="stat-num">${fullPass}</div>
+          <div class="stat-lbl">Lulus 4/4 Angle (Paham)</div>
+        </div>
+        <div class="log-stat-card">
+          <div class="stat-num">${formatDuration(avgSec)}</div>
+          <div class="stat-lbl">Rata-rata Durasi Sesi</div>
+        </div>
+      `;
+
+      if (totalSessions === 0) {
+        wrapEl.innerHTML = `<div style="padding:18px;text-align:center;color:#9ca3af;font-size:0.86rem;">Belum ada data uji coba yang tersimpan. Selesaikan 1 sesi kuis (12 soal) untuk mencatat hasil otomatis.</div>`;
+      } else {
+        const rows = logs.map((l, idx) => {
+          const dt = new Date(l.finishedAt).toLocaleString("id-ID", {
+            day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit"
+          });
+          const ar = l.angleResults || {};
+          return `
+            <tr>
+              <td>${idx + 1}</td>
+              <td><strong>${l.playerName}</strong><br><span style="font-size:0.7rem;color:#9ca3af;">${l.avatar}</span></td>
+              <td>${dt}</td>
+              <td>${formatDuration(l.durationSec || 0)}</td>
+              <td>${l.roundsUsed || 1}x</td>
+              <td>${pillForStatus(ar["Low Angle"]?.statusText || "Belum Paham")} (${ar["Low Angle"]?.solidCount ?? 0}/3)</td>
+              <td>${pillForStatus(ar["High Angle"]?.statusText || "Belum Paham")} (${ar["High Angle"]?.solidCount ?? 0}/3)</td>
+              <td>${pillForStatus(ar["Eye Level"]?.statusText || "Belum Paham")} (${ar["Eye Level"]?.solidCount ?? 0}/3)</td>
+              <td>${pillForStatus(ar["Dutch Angle"]?.statusText || "Belum Paham")} (${ar["Dutch Angle"]?.solidCount ?? 0}/3)</td>
+              <td><strong>${l.totalSolid ?? 0}/12</strong></td>
+            </tr>
+          `;
+        }).join("");
+
+        wrapEl.innerHTML = `
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Pemain</th>
+                <th>Waktu Selesai</th>
+                <th>Durasi</th>
+                <th>Putaran</th>
+                <th>Low Angle</th>
+                <th>High Angle</th>
+                <th>Eye Level</th>
+                <th>Dutch Angle</th>
+                <th>Solid</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+      }
+
+      document.getElementById("modal-testlog").classList.add("open");
+    }
+
+    function triggerDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportTestLogsJSON() {
+      const logs = getTestLogs();
+      if (logs.length === 0) {
+        showToast("Belum ada data uji coba untuk diunduh.");
+        return;
+      }
+      triggerDownload("angle-master-data-uji-coba.json", JSON.stringify(logs, null, 2), "application/json");
+      showToast("File JSON berhasil diunduh.");
+    }
+
+    function exportTestLogsCSV() {
+      const logs = getTestLogs();
+      if (logs.length === 0) {
+        showToast("Belum ada data uji coba untuk diunduh.");
+        return;
+      }
+      const header = [
+        "ID Sesi", "Nama Pemain", "Avatar", "Waktu Selesai", "Durasi (detik)",
+        "Jumlah Putaran", "Total Percobaan", "Total Solid (/12)", "Jumlah Angle Paham (/4)",
+        "Low Angle", "High Angle", "Eye Level", "Dutch Angle", "Predikat"
+      ];
+      const csvEscape = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const rows = logs.map(l => {
+        const ar = l.angleResults || {};
+        return [
+          l.id, l.playerName, l.avatar, l.finishedAt, l.durationSec,
+          l.roundsUsed, l.totalAttempts, l.totalSolid, l.pahamAngles,
+          `${ar["Low Angle"]?.statusText || "-"} (${ar["Low Angle"]?.solidCount ?? 0}/3)`,
+          `${ar["High Angle"]?.statusText || "-"} (${ar["High Angle"]?.solidCount ?? 0}/3)`,
+          `${ar["Eye Level"]?.statusText || "-"} (${ar["Eye Level"]?.solidCount ?? 0}/3)`,
+          `${ar["Dutch Angle"]?.statusText || "-"} (${ar["Dutch Angle"]?.solidCount ?? 0}/3)`,
+          l.rankTitle
+        ].map(csvEscape).join(",");
+      });
+      const csv = "\uFEFF" + [header.map(csvEscape).join(","), ...rows].join("\r\n");
+      triggerDownload("angle-master-data-uji-coba.csv", csv, "text/csv;charset=utf-8;");
+      showToast("File CSV (Excel) berhasil diunduh.");
+    }
+
+    function clearTestLogs() {
+      if (getTestLogs().length === 0) {
+        showToast("Riwayat uji coba sudah kosong.");
+        return;
+      }
+      try { localStorage.removeItem("angle_master_test_logs"); } catch (e) {}
+      showToast("Semua riwayat uji coba dihapus.");
+      openTestLogModal();
+    }
+
     function openLightbox(src, title, caption) {
       if (!src) return;
       playClick();
@@ -3130,10 +3591,16 @@
 
     // Pintasan Keyboard untuk Bermain Cepat
     document.addEventListener("keydown", function(e) {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "d") {
+        e.preventDefault();
+        openAdminPinModal();
+        return;
+      }
+
       if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
 
       if (e.key === "Escape") {
-        ["modal-reference", "modal-photos", "modal-lightbox"].forEach(id => {
+        ["modal-reference", "modal-photos", "modal-lightbox", "modal-testlog", "modal-admin-pin"].forEach(id => {
           document.getElementById(id).classList.remove("open");
         });
         return;
